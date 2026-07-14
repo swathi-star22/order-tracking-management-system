@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Add Product</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #2563eb);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* glowing background */
+body::before{
+    content:"";
+    position:fixed;
+    width:400px;
+    height:400px;
+    background: rgba(37,99,235,0.25);
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+    filter: blur(90px);
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background: rgba(139,92,246,0.25);
+    border-radius:50%;
+    right:-120px;
+    bottom:-100px;
+    filter: blur(90px);
+    z-index:-1;
+}
+
+/* TITLE */
+.page-title{
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* FORM BOX → GLASS STYLE */
+.form-box{
+    max-width: 600px;
+    margin: 50px auto;
+
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 25px;
+
+    padding: 35px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    color: white;
+}
+
+/* INPUTS */
+.form-box input,
+.form-box select,
+.form-box textarea{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* placeholder */
+.form-box input::placeholder,
+.form-box textarea::placeholder{
+    color: #dbeafe;
+}
+
+/* BUTTON */
+.form-box button{
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 14px;
+
+    font-weight: bold;
+    color: white;
+
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+    box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+
+    transition: 0.3s;
+}
+
+.form-box button:hover{
+    transform: translateY(-3px);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="form-box">
+
+        <h1 class="page-title mb-4">
+            🛍 Add Product
+        </h1>
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Product Name
+                    </label>
+
+                    <input
+                    type="text"
+                    name="product_name"
+                    class="form-control"
+                    required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Brand
+                    </label>
+
+                    <input
+                    type="text"
+                    name="brand"
+                    class="form-control"
+                    required>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Category
+                    </label>
+
+                    <input
+                    type="text"
+                    name="category"
+                    class="form-control"
+                    required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Price
+                    </label>
+
+                    <input
+                    type="number"
+                    name="price"
+                    class="form-control"
+                    required>
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                name="description"
+                class="form-control"
+                rows="3"
+                required></textarea>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Quantity
+                    </label>
+
+                    <input
+                    type="number"
+                    name="quantity"
+                    class="form-control"
+                    required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Rating
+                    </label>
+
+                    <input
+                    type="number"
+                    step="0.1"
+                    name="rating"
+                    class="form-control"
+                    value="4.0">
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Product Image URL
+                </label>
+
+                <input
+                type="text"
+                name="image"
+                class="form-control"
+                placeholder="Paste image URL here"
+                required>
+
+            </div>
+
+            <button
+            type="submit"
+            class="btn btn-primary w-100 p-3">
+
+                Add Product
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

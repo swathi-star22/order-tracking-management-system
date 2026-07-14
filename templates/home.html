@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TrackFlow - Order Tracking</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020617;
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding:18px 0;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-size:34px;
+    font-weight:800;
+}
+
+.navbar-brand span{
+    color:#60a5fa;
+}
+
+.nav-link{
+    color:#dbeafe !important;
+    margin-left:25px;
+    font-size:17px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#60a5fa !important;
+}
+
+.login-btn{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    border:none;
+    padding:14px 32px;
+    border-radius:50px;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.4s;
+}
+
+.login-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 35px rgba(59,130,246,.4);
+    color:white;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    rgba(2,6,23,.88),
+    rgba(15,23,42,.90)),
+    url('https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1800&q=80');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    filter:blur(180px);
+    opacity:.15;
+    top:-100px;
+    left:-100px;
+}
+
+.hero-content{
+    color:white;
+    z-index:10;
+}
+
+.tag{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:40px;
+    background:rgba(37,99,235,.18);
+    border:1px solid rgba(255,255,255,.1);
+    color:#93c5fd;
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-size:76px;
+    font-weight:800;
+    line-height:1.15;
+}
+
+.hero h1 span{
+    color:#60a5fa;
+}
+
+.hero p{
+    margin-top:22px;
+    color:#cbd5e1;
+    font-size:20px;
+    max-width:650px;
+    line-height:1.9;
+}
+
+.hero-buttons{
+    margin-top:40px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    text-decoration:none;
+    background:linear-gradient(
+    135deg,
+    #2563eb,
+    #7c3aed
+    );
+    color:white;
+    padding:18px 38px;
+    border-radius:18px;
+    font-size:18px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.primary-btn:hover{
+    transform:translateY(-5px);
+    color:white;
+}
+
+.secondary-btn{
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.2);
+    color:white;
+    padding:18px 38px;
+    border-radius:18px;
+    transition:.4s;
+}
+
+.secondary-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* ================= RIGHT GLASS CARD ================= */
+
+.glass-card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:35px;
+    padding:35px;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-14px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+.live-card{
+    background:#0f172a;
+    border-radius:25px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.live-card h5{
+    color:white;
+}
+
+.order-id{
+    color:#94a3b8;
+}
+
+.badge-status{
+    background:#22c55e;
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+}
+
+.timeline-item{
+    display:flex;
+    margin-bottom:22px;
+}
+
+.circle{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#22c55e;
+    margin-right:14px;
+    margin-top:6px;
+}
+
+.timeline-item h6{
+    color:white;
+    margin:0;
+}
+
+.timeline-item small{
+    color:#94a3b8;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    margin-top:40px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.06);
+    border-radius:25px;
+    padding:30px;
+    color:white;
+    transition:.4s;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+}
+
+.stat-card i{
+    font-size:40px;
+    color:#60a5fa;
+}
+
+.stat-card h3{
+    margin-top:18px;
+    font-weight:700;
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    background:#0f172a;
+    padding:120px 0;
+}
+
+.section-title{
+    color:white;
+    font-size:52px;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:35px;
+    padding:40px 30px;
+    color:white;
+    text-align:center;
+    height:100%;
+    transition:.4s;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 50px rgba(59,130,246,.2);
+}
+
+.feature-card i{
+    font-size:55px;
+    color:#60a5fa;
+}
+
+.feature-card h4{
+    margin-top:22px;
+    font-weight:700;
+}
+
+.feature-card p{
+    color:#cbd5e1;
+}
+
+/* ================= PARTNERS ================= */
+
+.partners{
+    background:#020617;
+    padding:110px 0;
+}
+
+.partner-card{
+    background:#0f172a;
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    height:100%;
+    transition:.4s;
+}
+
+.partner-card:hover{
+    transform:translateY(-8px);
+}
+
+.partner-card img{
+    width:100%;
+    max-width:160px;
+    object-fit:contain;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    color:#94a3b8;
+    padding:35px;
+    background:#01040d;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:991px){
+
+    .hero{
+        padding:140px 0 80px;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .glass-card{
+        margin-top:50px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Track<span>Flow</span>
+        </a>
+
+        <button class="navbar-toggler bg-light"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+        id="menu">
+
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                    href="#features">
+
+                        Features
+
+                    </a>
+                </li>
+
+                <li class="nav-item ms-3">
+
+                    <a href="/login"
+                    class="login-btn">
+                        Login
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7 hero-content">
+
+                <div class="tag">
+                    🚚 Smart Tracking • Live Updates
+                </div>
+
+                <h1>
+
+                    Track Every
+                    <span>Order</span>
+                    Smarter
+
+                </h1>
+
+                <p>
+
+                    Manage deliveries,
+                    monitor shipments and
+                    track orders in real time
+                    with a premium intelligent
+                    order tracking system.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/login"
+                    class="primary-btn">
+
+                        Get Started
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <a href="/signup"
+                    class="secondary-btn">
+
+                        Register
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-5">
+
+                <div class="glass-card">
+
+                    <div class="live-card">
+
+                        <div class="d-flex
+                        justify-content-between
+                        align-items-center">
+
+                            <div>
+
+                                <small class="order-id">
+                                    ORDER ID
+                                </small>
+
+                                <h5>
+                                    #ORD-12873
+                                </h5>
+
+                            </div>
+
+                            <span class="badge-status">
+
+                                In Transit
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="circle"></div>
+
+                        <div>
+                            <h6>Order Confirmed</h6>
+                            <small>09:30 AM</small>
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="circle"></div>
+
+                        <div>
+                            <h6>Packed</h6>
+                            <small>10:30 AM</small>
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="circle"></div>
+
+                        <div>
+                            <h6>Shipped</h6>
+                            <small>12:30 PM</small>
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="circle"></div>
+
+                        <div>
+                            <h6>Out For Delivery</h6>
+                            <small>03:45 PM</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features"
+id="features">
+
+    <div class="container">
+
+        <h1 class="section-title">
+
+            Premium Features
+
+        </h1>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-truck"></i>
+
+                    <h4>
+                        Live Tracking
+                    </h4>
+
+                    <p>
+                        Real-time shipment tracking
+                        with instant updates.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <h4>
+                        Secure Login
+                    </h4>
+
+                    <p>
+                        Premium protected login
+                        system for customers/admin.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-bell"></i>
+
+                    <h4>
+                        Notifications
+                    </h4>
+
+                    <p>
+                        Instant updates for
+                        every order movement.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-bar-chart"></i>
+
+                    <h4>
+                        Analytics
+                    </h4>
+
+                    <p>
+                        Better order insights
+                        and performance tracking.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    © 2026 TrackFlow | Designed by Swathi
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

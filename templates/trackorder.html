@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Track Order</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#111;
+    
+    /* NEW PREMIUM DASHBOARD BACKGROUND */
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #2563eb);
+    position:relative;
+}
+
+/* glowing circles like dashboard */
+body::before{
+    content:"";
+    position:fixed;
+    width:400px;
+    height:400px;
+    background: rgba(37,99,235,0.25);
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+    filter:blur(90px);
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background: rgba(139,92,246,0.25);
+    border-radius:50%;
+    right:-120px;
+    bottom:-100px;
+    filter:blur(90px);
+    z-index:-1;
+}
+
+/* CONTAINER */
+.main-container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:35px;
+}
+
+/* CARD */
+.track-card{
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(20px);
+
+    border-radius: 30px;
+    padding: 30px;
+    margin-bottom: 35px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    color: white;
+}
+.track-card p,
+.track-card h1,
+.track-card h2,
+.track-card h3,
+.track-card span{
+    color: white;
+}
+.track-card:hover{
+    transform:translateY(-4px);
+}
+
+/* HEADER */
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.badge-status{
+    background:#2563eb;
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* TRACK */
+.track{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    margin-top:40px;
+}
+
+/* BACK LINE */
+.track::before{
+    content:"";
+    position:absolute;
+    top:28px;
+    left:0;
+    width:100%;
+    height:8px;
+    background:#dbe2ea;
+    border-radius:30px;
+}
+
+/* GREEN LINE */
+.progress-line{
+    position:absolute;
+    top:28px;
+    left:0;
+    height:8px;
+    border-radius:30px;
+    width:0%;
+    background:
+    linear-gradient(
+    90deg,
+    #22c55e,
+    #16a34a
+    );
+
+    transition:2s ease;
+}
+
+/* STEP */
+.step{
+    width:25%;
+    position:relative;
+    text-align:center;
+    z-index:2;
+}
+
+/* ICON CIRCLE */
+.circle{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#d1d5db;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:22px;
+    transition:0.5s;
+}
+
+/* ACTIVE */
+.step.active .circle{
+    background:#22c55e;
+    animation:pulse 1.2s infinite;
+    transform:scale(1.1);
+}
+
+/* TEXT */
+.step p{
+    margin-top:12px;
+    font-weight:600;
+    font-size:14px;
+}
+
+/* ANIMATION */
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* BACK BUTTON */
+.back-btn{
+    border-radius:30px;
+    margin-bottom:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <a href="/customer_dashboard"
+    class="btn btn-dark back-btn">
+
+        ← Back Dashboard
+
+    </a>
+
+    <h2 class="title">
+        🚚 Live Order Tracking
+    </h2>
+
+    {% for order in orders %}
+
+    <div class="track-card">
+
+        <div class="order-top">
+
+            <div>
+
+                <h4>
+                    Order #{{ order.order_id }}
+                </h4>
+
+                <p class="mb-1">
+
+                    <b>Amount:</b>
+
+                    ₹{{ order.total_amount }}
+
+                </p>
+
+                <p class="mb-0">
+
+                    <b>Courier:</b>
+
+                    {{ order.courier_name }}
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <div class="badge-status">
+
+                    {{ order.order_status }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TRACK -->
+
+        <div class="track">
+
+            <div class="progress-line"
+            id="line{{ order.order_id }}">
+            </div>
+
+            <div class="step"
+            id="s1{{ order.order_id }}">
+
+                <div class="circle">
+
+                    <i class="fas fa-box"></i>
+
+                </div>
+
+                <p>Placed</p>
+
+            </div>
+
+            <div class="step"
+            id="s2{{ order.order_id }}">
+
+                <div class="circle">
+
+                    <i class="fas fa-truck"></i>
+
+                </div>
+
+                <p>Shipped</p>
+
+            </div>
+
+            <div class="step"
+            id="s3{{ order.order_id }}">
+
+                <div class="circle">
+
+                    <i class="fas fa-shipping-fast"></i>
+
+                </div>
+
+                <p>Out for Delivery</p>
+
+            </div>
+
+            <div class="step"
+            id="s4{{ order.order_id }}">
+
+                <div class="circle">
+
+                    <i class="fas fa-check"></i>
+
+                </div>
+
+                <p>Delivered</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+
+window.addEventListener(
+"load",
+function(){
+
+    let status =
+    "{{ order.order_status }}";
+
+    let progress = 25;
+
+    if(status==="Shipped"){
+        progress=50;
+    }
+
+    else if(
+    status==="Out for Delivery"){
+        progress=75;
+    }
+
+    else if(
+    status==="Delivered"){
+        progress=100;
+    }
+
+    const steps = [
+
+        document.getElementById(
+        "s1{{ order.order_id }}"
+        ),
+
+        document.getElementById(
+        "s2{{ order.order_id }}"
+        ),
+
+        document.getElementById(
+        "s3{{ order.order_id }}"
+        ),
+
+        document.getElementById(
+        "s4{{ order.order_id }}"
+        )
+    ];
+
+    const line =
+    document.getElementById(
+    "line{{ order.order_id }}"
+    );
+
+    setTimeout(()=>{
+        line.style.width =
+        progress + "%";
+    },300);
+
+    if(progress>=25){
+        setTimeout(()=>{
+            steps[0]
+            .classList
+            .add("active");
+        },300);
+    }
+
+    if(progress>=50){
+        setTimeout(()=>{
+            steps[1]
+            .classList
+            .add("active");
+        },700);
+    }
+
+    if(progress>=75){
+        setTimeout(()=>{
+            steps[2]
+            .classList
+            .add("active");
+        },1100);
+    }
+
+    if(progress>=100){
+        setTimeout(()=>{
+            steps[3]
+            .classList
+            .add("active");
+        },1500);
+    }
+
+});
+
+</script>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
